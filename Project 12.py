@@ -1,12 +1,26 @@
 """
 Project 12
+Draw a cycloid by showing the path a dot on a circle
+makes as the circle rolls on the ground
 """
 
 from turtle import *
 import math
 
+# the radius of the large circle
+LARGE_RADIUS = 100
+
+# how far the large circle moves each time
+STEP = 5
+
+# how many degrees the large circle turns when it rolls one STEP
+# (rolling all the way around, 360 degrees,
+# moves it one circumference: 2 x pi x LARGE_RADIUS)
+TURN = STEP / (2 * math.pi * LARGE_RADIUS) * 360
+
 screen = Screen()
 screen.setup(1500, 400)
+screen.title('Cycloid')
 # move (0, 0) to where (-600, -150) used to be: near the bottom-left corner
 # left, bottom, right, top
 screen.setworldcoordinates(-140, -40, 1340, 340)
@@ -14,31 +28,28 @@ screen.tracer(0)  # turn off updates
 
 # draw a large circle
 large_circle = Turtle('circle')
-large_circle.shapesize(10)
+# the circle shape is 20 across, so this makes it 2 x LARGE_RADIUS
+large_circle.shapesize(LARGE_RADIUS / 10)
 large_circle.color('orange')
 large_circle.fillcolor('')  # no fill, so you can see through it
 large_circle.penup()
-large_circle.goto(0, 100)  # where the middle of the circle was
+# start with the bottom of the circle at the origin
+large_circle.goto(0, LARGE_RADIUS)
 
-# a small circle at the bottom of the large circle
+# a small circle at the bottom of the large circle,
+# starting at the origin
 small_circle = Turtle('circle')
-small_circle.penup()
-small_circle.goto(0, 0)  # the bottom of the large circle (100 below its middle)
-small_circle.pendown()  # draw its path as it rolls
+small_circle.pensize(2)
+small_circle.pencolor('red')
 
 # A hidden helper turtle that works out where the small circle goes next.
-# It jumps to the middle of the large circle and goes out to the edge,
-# so the small circle doesn't draw lines to the middle and back.
+# It jumps to the middle of the large circle, then goes out to the edge.
 spoke = Turtle()
 spoke.hideturtle()
 spoke.penup()
-spoke.setheading(270)  # point down, from the middle of the large circle to the small circle
+# point down, from the middle of the large circle to the small circle
+spoke.setheading(270)
 
-# how far the large circle moves each time
-STEP = 5
-# how many degrees the large circle turns when it rolls one STEP
-# (rolling all the way around, 360 degrees, moves it one circumference: 2 x pi x 100)
-TURN = STEP / (2 * math.pi * 100) * 360
 
 # x-axis: draw a line from the left edge (-140) to the right edge (1340)
 x_axis = Turtle()
@@ -59,21 +70,31 @@ screen.update()
 
 
 def move_circle():
-    """Roll the circle a little to the right, until it reaches the right edge."""
-    if large_circle.xcor() < 1240:  # right edge (1340) minus the radius (100)
+    """
+    Move the large circle a step to the right,
+    until it reaches the right edge.
+    """
+
+    # right edge minus the radius
+    if large_circle.xcor() < 1340 - LARGE_RADIUS:
         large_circle.forward(STEP)
 
-        # Find the next spot on the edge of the large circle:
-        # jump to the middle of the large circle, turn clockwise
-        # (rolling right turns clockwise), then go out 100 to the edge.
-        spoke.goto(large_circle.position())
+        # Find the next spot on the edge of the large circle
+        # for the small circle.
+        # Jump to the middle of the large circle, turn clockwise
+        # (rolling right turns clockwise),
+        # then go out LARGE_RADIUS to the edge.
+        large_circle_center = large_circle.xcor(), large_circle.ycor()
+        spoke.goto(large_circle_center)
         spoke.right(TURN)
-        spoke.forward(100)
+        spoke.forward(LARGE_RADIUS)
 
         # The small circle moves there, drawing its path
-        small_circle.goto(spoke.position())
+        spoke_center = spoke.xcor(), spoke.ycor()
+        small_circle.goto(spoke_center)
 
         screen.update()
+
         # Call move_circle again in 20 milliseconds
         screen.ontimer(move_circle, 20)
 
