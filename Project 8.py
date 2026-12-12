@@ -67,7 +67,7 @@ def move_ball():
     if x > LIMIT:
         x = LIMIT
         speed_x = -speed_x
-    if x < -LIMIT:
+    elif x < -LIMIT:
         x = -LIMIT
         speed_x = -speed_x
 
@@ -75,7 +75,7 @@ def move_ball():
     if y > LIMIT:
         y = LIMIT
         speed_y = -speed_y
-    if y < -LIMIT:
+    elif y < -LIMIT:
         y = -LIMIT
         speed_y = -speed_y
 
