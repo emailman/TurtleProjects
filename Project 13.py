@@ -67,14 +67,44 @@ screen.title('Stick Figure Turtle')
 screen.tracer(0)  # draw everything at once, so the jump is smooth
 
 # Draw the ground: a brown rectangle across the bottom of the screen.
-# The square shape is 20 x 20, so we stretch it to 400 wide and 60 tall.
 ground = Turtle('square')
-ground.hideturtle()  # stamp() still works while hidden
+ground.hideturtle()
 ground.penup()
 ground.color('saddlebrown')
+
+# The square shape is 20 x 20, so we stretch it to 400 wide and 60 tall.
 ground.shapesize(60 / 20, 400 / 20)
-ground.goto(0, GROUND_TOP - 30)  # the middle of the ground is 30 below its top
-ground.stamp()
+
+# the middle of the ground is 30 below its top
+ground.goto(0, GROUND_TOP - 30)
+
+ground.showturtle()
+
+# Draw crosshairs at the readout's (0, 0): the middle of the figure
+# when it stands in the middle of the ground.
+# It's drawn before the figure, so the figure stands in front of it.
+CROSS_SIZE = 25  # how far each line goes out from the middle
+
+cross = Turtle()
+cross.hideturtle()
+cross.color('red')
+cross.penup()
+
+# The left-to-right line
+cross.goto(-CROSS_SIZE, STAND_Y)
+cross.pendown()
+cross.goto(CROSS_SIZE, STAND_Y)
+cross.penup()
+
+# The up-and-down line
+cross.goto(0, STAND_Y - CROSS_SIZE)
+cross.pendown()
+cross.goto(0, STAND_Y + CROSS_SIZE)
+cross.penup()
+
+# Label it, just to the right of the crosshairs
+cross.goto(CROSS_SIZE + 15, STAND_Y - 6)
+cross.write('(0, 0)', font=('Courier', 10, 'bold'))
 
 # The dots for the stick figure, as (x, y).
 # (0, 0) is the middle of the body. Bigger y is higher up.
