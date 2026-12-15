@@ -108,3 +108,30 @@ Draws a house built from turtle shapes.
 **You learn:** building pictures from stretched turtle shapes, `clone()`,
 and clicking on a turtle itself with `turtle.onclick()` (button `3` is the
 right mouse button).
+
+### Project 12 - Cycloid
+Draws a cycloid by showing the path a dot on a circle makes as the circle
+rolls on the ground.
+
+**You learn:** `setworldcoordinates()` to choose where (0, 0) is, the
+`math` module and `math.pi`, working out how far a circle turns as it
+rolls, and using a hidden helper turtle to find a point on a circle.
+
+### Project 13 - Stick Figure Turtle
+Makes a new turtle shape: a stick figure person!
+
+- Hold the left/right arrow keys to walk the stick figure left and right.
+- Press the up arrow key to jump.
+- The keys don't work while the person is in the air.
+
+The turtle shape is a "connect-the-dots" list of points. The jump uses
+gravity: the figure starts out moving up fast, and gravity slows it down
+a little every step until it stops and falls back down. A readout at the
+top of the screen shows the figure's position, velocity, and gravity.
+Try changing `GRAVITY`, `JUMP_SPEED`, and `WALK_SPEED` to see what
+happens!
+
+**You learn:** making your own turtle shape with `register_shape()`,
+keeping keys held down with `onkeypress()` and `onkey()`, simulating
+gravity with velocity, writing a live readout with `write()` and
+`clear()`, and changing units from pixels per step to pixels per second.
