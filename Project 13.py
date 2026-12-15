@@ -46,7 +46,9 @@ jumping = False
 
 # Walking settings
 WALK_SPEED = 200  # how fast the figure walks, in pixels/sec
-# the farthest left or right the figure can walk, in pixels (hands stay on screen)
+
+# the farthest left or right the figure can walk,
+# in pixels (hands stay on screen)
 EDGE = 160
 
 # Change WALK_SPEED to "per step" too: 200 / 50 = 4 pixels each step
