@@ -19,17 +19,20 @@ Try changing GRAVITY and JUMP_SPEED to see how the jump changes!
 from turtle import *
 
 GROUND_TOP = -140  # the y where the top of the ground is
-STAND_Y = GROUND_TOP + 60  # the figure's middle when its feet touch the ground
+# the figure's middle when its feet touch the ground
+STAND_Y = GROUND_TOP + 60
 
-DELAY = 20  # milliseconds between steps of the game loop
-STEPS_PER_SECOND = 1000 / DELAY  # 1000 milliseconds in a second, so 50 steps
+# milliseconds between steps of the game loop
+DELAY = 20
+# 1000 milliseconds in a second, so 50 steps
+STEPS_PER_SECOND = 1000 / DELAY
 
 # Jump settings (try changing these!)
 GRAVITY = 2500     # how hard gravity pulls down, in pixels/sec²
 JUMP_SPEED = 750   # how fast the figure starts moving up, in pixels/sec
 
-# The game loop moves the figure in steps, not seconds, so change these
-# to "per step":
+# The game loop moves the figure in steps, not seconds,
+# so change these to "per step":
 # JUMP_SPEED is pixels per second, so divide by 50 once: 750 / 50 = 15
 # GRAVITY changes the speed every second,
 # so divide by 50 twice: 2500 / 50 / 50 = 1
@@ -111,7 +114,8 @@ cross.write('(0, 0)', font=('Courier', 10, 'bold'))
 # (0, 0) is the middle of the body. Bigger y is higher up.
 stick_figure = (
     # Head: 8 dots in a circle, starting and ending at the neck
-    (0, 10), (4, 12), (6, 16), (4, 20), (0, 22), (-4, 20), (-6, 16), (-4, 12),
+    (0, 10), (4, 12), (6, 16), (4, 20),
+    (0, 22), (-4, 20), (-6, 16), (-4, 12),
     (0, 10),   # neck
     (0, 6),    # shoulders
     (-10, 0),  # left hand
@@ -170,10 +174,14 @@ def show_readout():
     speed_x = velocity_x * STEPS_PER_SECOND
     speed_y = velocity_y * STEPS_PER_SECOND
 
+    # :4 makes each number take up 4 spaces, like -156 or 0 with 3 spaces
+    # in front of it. Then the numbers and commas stay in the same place,
+    # whether a number is short or long.
     writer.clear()
-    writer.write(f'Position: x = {round(person.xcor())},'
-                 f' y = {round(height)}\n'
-                 f'Velocity: x = {round(speed_x)}, y = {round(speed_y)}\n'
+    writer.write(f'Position: x={round(person.xcor()):4},'
+                 f' y={round(height):4}\n'
+                 f'Velocity: x={round(speed_x):4},'
+                 f' y={round(speed_y):4}\n'
                  f'Gravity:  {GRAVITY}',
                  font=('Courier', 12, 'bold'))
 
@@ -235,7 +243,8 @@ def game_loop():
 
         # Gravity pulls down, so the speed goes down a little every step.
         # Going up, the figure slows down. At the top, velocity_y is 0.
-        # Then velocity_y turns minus, and the figure falls faster and faster.
+        # Then velocity_y turns minus,
+        # and the figure falls faster and faster.
         velocity_y = velocity_y - GRAVITY_PER_STEP
 
         # Stop when the feet reach the ground
