@@ -175,13 +175,13 @@ def show_readout():
     speed_y = velocity_y * STEPS_PER_SECOND
 
     # :4 makes each number take up 4 spaces, like -156 or 0 with 3 spaces
-    # in front of it. Then the numbers and commas stay in the same place,
+    # in front of it. Then the numbers stay in the same place,
     # whether a number is short or long.
     writer.clear()
-    writer.write(f'Position: x={round(person.xcor()):4},'
-                 f' y={round(height):4}\n'
-                 f'Velocity: x={round(speed_x):4},'
-                 f' y={round(speed_y):4}\n'
+    writer.write(f'Position: x={round(person.xcor()):4}'
+                 f'  y={round(height):4}\n'
+                 f'Velocity: x={round(speed_x):4}'
+                 f'  y={round(speed_y):4}\n'
                  f'Gravity:  {GRAVITY}',
                  font=('Courier', 12, 'bold'))
 
