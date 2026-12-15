@@ -4,7 +4,8 @@ Project 13 - Stick Figure Turtle
 Makes a new turtle shape: a stick figure person!
 Hold the left/right arrow keys to walk the stick figure left and right.
 Press the up arrow key to jump.
-The keys don't work while the person is in the air.
+The arrow keys don't work while the person is in the air.
+Press the Space bar to put the person back at (0, 0), on the crosshairs.
 
 The turtle shape is a "connect-the-dots" list of points. The turtle draws
 a line from each dot to the next one,
@@ -207,6 +208,19 @@ def jump():
         velocity_y = JUMP_SPEED_PER_STEP  # start out moving up fast
 
 
+def go_home():
+    """Put the figure back on the crosshairs when Space is pressed.
+
+    This works even in the air: the jump stops and the figure
+    lands right back at (0, 0).
+    """
+    global velocity_x, velocity_y, jumping
+    velocity_x = 0
+    velocity_y = 0
+    jumping = False
+    person.goto(0, STAND_Y)
+
+
 def game_loop():
     """Walk or jump one step.
         This runs over and over, every 20 milliseconds."""
@@ -262,6 +276,7 @@ screen.onkeypress(go_right, 'Right')
 screen.onkey(stop_walking, 'Left')
 screen.onkey(stop_walking, 'Right')
 screen.onkey(jump, 'Up')
+screen.onkey(go_home, 'space')
 screen.listen()
 
 game_loop()
