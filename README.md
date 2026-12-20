@@ -135,3 +135,20 @@ happens!
 keeping keys held down with `onkeypress()` and `onkey()`, simulating
 gravity with velocity, writing a live readout with `write()` and
 `clear()`, and changing units from pixels per step to pixels per second.
+
+### Project 14 - Random Circles
+A square area with two buttons under it. Click **Make Circle** to draw a circle
+with a random size, color, and location inside the square. Click a
+circle to erase just that circle. Click **Erase All** to erase all the
+circles.
+
+Each circle fits all the way inside the square: the bigger the circle,
+the farther its middle has to stay from the walls. Each circle is its
+own turtle with a circle shape, kept in a list, so one circle can be
+erased by hiding its turtle.
+
+**You learn:** the `random` module and `randint()`, making your own
+colors from red, green, and blue numbers with `colormode(255)`, lists
+with `append()`, `remove()`, and `clear()`, looping through a list
+newest-first with `reversed()`, and using `distance()` to tell if a
+click is inside a circle.
