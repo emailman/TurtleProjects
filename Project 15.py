@@ -6,7 +6,7 @@ Ten balls wait in a tray at the bottom. Click Drop Ball to move the ball
 at the left end of the tray. It goes up the riser and along the chute,
 and the other balls move over to fill its spot.
 The ball moves at the same speed until it reaches the top of the circle. Then it spirals down toward the hole, going faster
-and faster, until it falls in. Two seconds later, it magically appears at
+and faster, until it falls in. One second later, it magically appears at
 the right end of the tray!
 
 Two things make the ball spiral:
@@ -19,6 +19,7 @@ Try changing START_SPEED, GRAVITY, and FRICTION to see what happens!
 """
 
 from turtle import *
+from random import shuffle
 
 # milliseconds between steps of the animation
 DELAY = 20
@@ -26,7 +27,7 @@ DELAY = 20
 STEPS_PER_SECOND = 1000 / DELAY
 
 # milliseconds before a ball that fell in the hole is back in the tray
-RETURN_DELAY = 2000
+RETURN_DELAY = 1000
 
 # Ball settings (try changing these!)
 START_SPEED = 200  # speed in the riser and the chute, in pixels/sec
@@ -74,7 +75,7 @@ BUTTON_RIGHT = 65
 BUTTON_BOTTOM = -148
 BUTTON_TOP = -112
 
-# The colors of the balls, from left to right in the tray
+# The colors of the balls. They get mixed up when the program starts.
 BALL_COLORS = ['red', 'orange', 'yellow', 'limegreen', 'blue',
                'purple', 'hotpink', 'white', 'saddlebrown', 'cyan']
 
@@ -101,6 +102,9 @@ screen.tracer(0)  # only draw when we say so, so the ball rolls smoothly
 painter = Turtle()
 painter.hideturtle()
 painter.penup()
+
+# Mix up the colors, so they're in a different order every time
+shuffle(BALL_COLORS)
 
 # Make the balls, and keep them in a list. The first ball in the list is
 # at the left end of the tray, and the last one is at the right end.
@@ -233,7 +237,7 @@ def return_ball():
 
 
 def finish_roll():
-    """Hide the ball, then put it back in the tray 2 seconds later."""
+    """Hide the ball, then put it back in the tray 1 second later."""
     global ball_place
     ball_place = 'hole'
     ball.hideturtle()
