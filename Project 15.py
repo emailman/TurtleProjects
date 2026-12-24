@@ -5,9 +5,10 @@ Looking straight down into a funnel with a hole in the middle.
 Ten balls wait in a tray at the bottom. Click Drop Ball to move the ball
 at the left end of the tray. It goes up the riser and along the chute,
 and the other balls move over to fill its spot.
-The ball moves at the same speed until it reaches the top of the circle. Then it spirals down toward the hole, going faster
-and faster, until it falls in. One second later, it magically appears at
-the right end of the tray!
+The ball moves at the same speed until it reaches the top of the circle.
+Then it spirals down toward the hole, going faster and faster, until it
+falls in. One second later, it magically appears at the right end of the
+tray!
 
 Two things make the ball spiral:
 Gravity pulls the ball toward the hole. The funnel gets steeper near the
@@ -85,8 +86,9 @@ BALL_COLORS = ['red', 'orange', 'yellow', 'limegreen', 'blue',
 velocity_x = 0
 velocity_y = 0
 
-# Where the ball is now: 'tray', 'riser', 'chute', 'funnel', or 'hole'
-ball_place = 'tray'
+# Where the ball is now: 'tray', 'riser', 'chute', 'funnel', or 'hole'.
+# ": str" tells PyCharm this can be any string, not just 'tray'.
+ball_place: str = 'tray'
 
 # Set up the screen.
 # The screen goes from -200 to 200 left to right,
@@ -344,7 +346,8 @@ def screen_clicked(x, y):
     x and y are where they clicked.
     """
     # Was the click inside the button?
-    if BUTTON_LEFT < x < BUTTON_RIGHT and BUTTON_BOTTOM < y < BUTTON_TOP:
+    if (BUTTON_LEFT < x < BUTTON_RIGHT and
+            BUTTON_BOTTOM < y < BUTTON_TOP):
 
         # Only one ball at a time: wait until the last ball is
         # back in the tray

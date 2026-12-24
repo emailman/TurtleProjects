@@ -122,7 +122,8 @@ Makes a new turtle shape: a stick figure person!
 
 - Hold the left/right arrow keys to walk the stick figure left and right.
 - Press the up arrow key to jump.
-- The keys don't work while the person is in the air.
+- The arrow keys don't work while the person is in the air.
+- Press the Space bar to put the person back at (0, 0), on the crosshairs.
 
 The turtle shape is a "connect-the-dots" list of points. The jump uses
 gravity: the figure starts out moving up fast, and gravity slows it down
@@ -152,3 +153,24 @@ colors from red, green, and blue numbers with `colormode(255)`, lists
 with `append()`, `remove()`, and `clear()`, looping through a list
 newest-first with `reversed()`, and using `distance()` to tell if a
 click is inside a circle.
+
+### Project 15 - Gravity Funnel
+Looking straight down into a funnel with a hole in the middle. Ten balls
+wait in a tray at the bottom, in a different color order every time. Click
+**Drop Ball** to move the ball at the left end of the tray. It goes up the
+riser and along the chute, and the other balls move over to fill its spot.
+
+The ball moves at the same speed until it reaches the top of the circle.
+Then it spirals down toward the hole, going faster and faster, until it
+falls in. One second later, it magically appears at the right end of the
+tray!
+
+Two things make the ball spiral. Gravity pulls the ball toward the hole,
+and the pull gets stronger near the hole. Friction slows the ball a tiny
+bit, so it can't stay in the same circle. Try changing `START_SPEED`,
+`GRAVITY`, and `FRICTION` to see what happens!
+
+**You learn:** using a list as a waiting line (a *queue*) with `pop(0)` and
+`append()`, mixing up a list with `shuffle()`, using a variable to keep
+track of where the ball is, `if` / `elif`, splitting gravity's pull into
+left-right and up-down parts, and using `ontimer()` to do something later.
