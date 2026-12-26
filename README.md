@@ -165,6 +165,10 @@ Then it spirals down toward the hole, going faster and faster, until it
 falls in. One second later, it magically appears at the right end of the
 tray!
 
+The ball draws its path in the funnel, in its own color. The path is
+erased when the ball falls in the hole. Click the **Track** button to turn
+the path on or off.
+
 Two things make the ball spiral. Gravity pulls the ball toward the hole,
 and the pull gets stronger near the hole. Friction slows the ball a tiny
 bit, so it can't stay in the same circle. Try changing `START_SPEED`,

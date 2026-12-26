@@ -9,6 +9,9 @@ The ball moves at the same speed until it reaches the top of the circle.
 Then it spirals down toward the hole, going faster and faster, until it
 falls in. One second later, it magically appears at the right end of the
 tray!
+The ball draws its path in the funnel, in its own color. The path is
+erased when the ball falls in the hole. Click the Track button to turn the
+path on or off.
 
 Two things make the ball spiral:
 Gravity pulls the ball toward the hole. The funnel gets steeper near the
@@ -70,11 +73,15 @@ CHUTE_TOP = MIDDLE_Y + FUNNEL_RADIUS  # touches the top of the funnel
 CHUTE_BOTTOM = CHUTE_TOP - 18
 CHUTE_Y = CHUTE_TOP - 9               # halfway between the walls
 
-# The button: where its edges are
-BUTTON_LEFT = -65
-BUTTON_RIGHT = 65
+# The buttons: where their edges are.
+# They're side by side, so they have the same bottom and top.
+# Each one is 130 wide, and they're both 6 away from the middle of the screen.
 BUTTON_BOTTOM = -148
 BUTTON_TOP = -112
+DROP_LEFT = -136
+DROP_RIGHT = -6
+TRACK_LEFT = 6
+TRACK_RIGHT = 136
 
 # The colors of the balls. They get mixed up when the program starts.
 BALL_COLORS = ['red', 'orange', 'yellow', 'limegreen', 'blue',
@@ -90,6 +97,9 @@ velocity_y = 0
 # ": str" tells PyCharm this can be any string, not just 'tray'.
 ball_place: str = 'tray'
 
+# Does the ball draw its path? The Track button changes this.
+track_on = True
+
 # Set up the screen.
 # The screen goes from -200 to 200 left to right,
 # and -200 to 200 bottom to top.
@@ -104,6 +114,13 @@ screen.tracer(0)  # only draw when we say so, so the ball rolls smoothly
 painter = Turtle()
 painter.hideturtle()
 painter.penup()
+
+# Set up the turtle that draws the ball's path. It follows the ball.
+# It's a separate turtle so the balls can keep their black outlines.
+track_pen = Turtle()
+track_pen.hideturtle()
+track_pen.penup()
+track_pen.pensize(2)
 
 # Mix up the colors, so they're in a different order every time
 shuffle(BALL_COLORS)
@@ -191,15 +208,44 @@ def draw_rectangle(left_, bottom, right_, top, fill_color):
     painter.penup()
 
 
-def draw_button(label, fill_color):
-    """Draw the button with a label in the middle."""
-    draw_rectangle(BUTTON_LEFT, BUTTON_BOTTOM, BUTTON_RIGHT, BUTTON_TOP,
-                   fill_color)
+def draw_button(left_, right_, label, fill_color):
+    """Draw a button with a label in the middle."""
+    draw_rectangle(left_, BUTTON_BOTTOM, right_, BUTTON_TOP, fill_color)
 
     # Write the label in the middle of the button
-    middle_x = (BUTTON_LEFT + BUTTON_RIGHT) / 2
+    middle_x = (left_ + right_) / 2
     painter.goto(middle_x, BUTTON_BOTTOM + 9)
     painter.write(label, align='center', font=('Arial', 14, 'bold'))
+
+
+def draw_track_button():
+    """Draw the Track button: green for on, or pink for off."""
+    if track_on:
+        draw_button(TRACK_LEFT, TRACK_RIGHT, 'Track: ON', 'lightgreen')
+    else:
+        draw_button(TRACK_LEFT, TRACK_RIGHT, 'Track: OFF', 'lightpink')
+
+
+def start_track():
+    """Start drawing a path from where the ball is, in the ball's color."""
+    track_pen.penup()
+    track_pen.goto(ball.xcor(), ball.ycor())
+    track_pen.pencolor(ball.fillcolor())
+    track_pen.pendown()
+
+
+def switch_track():
+    """Turn the path off if it's on, or on if it's off."""
+    global track_on
+    track_on = not track_on
+    draw_track_button()
+
+    # If a ball is in the funnel, change its path right now
+    if ball_place == 'funnel':
+        if track_on:
+            start_track()
+        else:
+            track_pen.clear()
 
 
 def line_up_balls():
@@ -239,10 +285,14 @@ def return_ball():
 
 
 def finish_roll():
-    """Hide the ball, then put it back in the tray 1 second later."""
+    """Hide the ball and erase its path.
+    Then put the ball back in the tray 1 second later."""
     global ball_place
     ball_place = 'hole'
     ball.hideturtle()
+
+    # Erase the ball's path
+    track_pen.clear()
 
     # run return_ball() after the delay
     screen.ontimer(return_ball, RETURN_DELAY)
@@ -285,6 +335,10 @@ def roll_in_chute():
 
     ball.setx(x)
 
+    # Start drawing the ball's path when it gets to the funnel
+    if ball_place == 'funnel' and track_on:
+        start_track()
+
 
 def roll_in_funnel():
     """Move the ball one step along its spiral."""
@@ -312,6 +366,10 @@ def roll_in_funnel():
 
     # Move the ball
     ball.goto(ball.xcor() + velocity_x, ball.ycor() + velocity_y)
+
+    # Draw the next piece of the ball's path
+    if track_on:
+        track_pen.goto(ball.xcor(), ball.ycor())
 
     # Did the ball fall in the hole?
     from_middle = ball.distance(MIDDLE_X, MIDDLE_Y)
@@ -345,18 +403,23 @@ def screen_clicked(x, y):
 
     x and y are where they clicked.
     """
-    # Was the click inside the button?
-    if (BUTTON_LEFT < x < BUTTON_RIGHT and
-            BUTTON_BOTTOM < y < BUTTON_TOP):
+    # Was the click as high as the buttons?
+    if BUTTON_BOTTOM < y < BUTTON_TOP:
 
+        # Was it inside the Drop Ball button?
         # Only one ball at a time: wait until the last ball is
         # back in the tray
-        if ball_place == 'tray':
+        if DROP_LEFT < x < DROP_RIGHT and ball_place == 'tray':
             drop_ball()
+
+        # Was it inside the Track button?
+        if TRACK_LEFT < x < TRACK_RIGHT:
+            switch_track()
 
 
 draw_funnel()
-draw_button('Drop Ball', 'lightgreen')
+draw_button(DROP_LEFT, DROP_RIGHT, 'Drop Ball', 'lightgreen')
+draw_track_button()
 draw_rectangle(TRAY_LEFT, TRAY_BOTTOM, TRAY_RIGHT, TRAY_TOP, 'tan')
 draw_riser_and_chute()
 line_up_balls()
