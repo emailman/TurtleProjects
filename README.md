@@ -167,7 +167,8 @@ tray!
 
 The ball draws its path in the funnel, in its own color. The path is
 erased when the ball falls in the hole. Click the **Track** button to turn
-the path on or off.
+the path on or off, even while the ball is rolling. The button is green and
+says **Track: ON**, or pink and says **Track: OFF**.
 
 Two things make the ball spiral. Gravity pulls the ball toward the hole,
 and the pull gets stronger near the hole. Friction slows the ball a tiny
@@ -177,4 +178,5 @@ bit, so it can't stay in the same circle. Try changing `START_SPEED`,
 **You learn:** using a list as a waiting line (a *queue*) with `pop(0)` and
 `append()`, mixing up a list with `shuffle()`, using a variable to keep
 track of where the ball is, `if` / `elif`, splitting gravity's pull into
-left-right and up-down parts, and using `ontimer()` to do something later.
+left-right and up-down parts, using `ontimer()` to do something later, and
+making an on/off switch with a `True` / `False` variable and `not`.
