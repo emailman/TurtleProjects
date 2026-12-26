@@ -81,7 +81,7 @@ def draw_button(left_, label, fill_color):
 
     # Write the label in the middle of the button
     middle_x = left_ + BUTTON_WIDTH / 2
-    painter.goto(middle_x, BUTTON_BOTTOM + 11)
+    painter.goto(middle_x, BUTTON_BOTTOM + 9)
     painter.write(label, align='center', font=('Arial', 14, 'bold'))
 
 

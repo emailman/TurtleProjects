@@ -5,10 +5,12 @@ Looking straight down into a funnel with a hole in the middle.
 Ten balls wait in a tray at the bottom. Click Drop Ball to move the ball
 at the left end of the tray. It goes up the riser and along the chute,
 and the other balls move over to fill its spot.
+
 The ball moves at the same speed until it reaches the top of the circle.
 Then it spirals down toward the hole, going faster and faster, until it
 falls in. One second later, it magically appears at the right end of the
 tray!
+
 The ball draws its path in the funnel, in its own color. The path is
 erased when the ball falls in the hole. Click the Track button to turn the
 path on or off.
@@ -214,7 +216,7 @@ def draw_button(left_, right_, label, fill_color):
 
     # Write the label in the middle of the button
     middle_x = (left_ + right_) / 2
-    painter.goto(middle_x, BUTTON_BOTTOM + 9)
+    painter.goto(middle_x, BUTTON_BOTTOM + 7)
     painter.write(label, align='center', font=('Arial', 14, 'bold'))
 
 
