@@ -180,3 +180,21 @@ bit, so it can't stay in the same circle. Try changing `START_SPEED`,
 track of where the ball is, `if` / `elif`, splitting gravity's pull into
 left-right and up-down parts, using `ontimer()` to do something later, and
 making an on/off switch with a `True` / `False` variable and `not`.
+
+### Project 16 - Bouncing Balls
+A box with three buttons under it. Click **Add Ball** to add a ball with a
+random color, in a random place, moving in a random direction. Click
+**Clear Balls** to take away all the balls and their tracks. Click the
+**Track** button to show or hide the balls' tracks. Each track is the same
+color as its ball, and shows the ball's last 10 bounces.
+
+All the balls are the same size and move at the same speed. They bounce
+off the walls and off each other. Each ball is a turtle that always moves
+forward. To bounce, it just turns to a new heading, so its speed never
+changes! Try changing `SPEED`, `MOST_BALLS`, and `TRACK_BOUNCES` to see
+what happens!
+
+**You learn:** moving many turtles at once with a list, bouncing by
+changing a turtle's `heading()`, finding the direction to another turtle
+with `towards()`, checking every pair in a list with a loop inside a loop,
+and using lists that go together.
